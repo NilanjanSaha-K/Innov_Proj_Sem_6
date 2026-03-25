@@ -1,0 +1,9 @@
+{
+  "site_package_search_strategy": "all",
+  "source_directories": [
+    "."
+  ],
+  "search_path": [
+    "C:\\Users\\Nilanjan\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages"
+  ]
+}
