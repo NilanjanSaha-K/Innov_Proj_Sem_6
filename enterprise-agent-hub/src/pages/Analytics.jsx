@@ -172,14 +172,6 @@ export default function Analytics() {
             <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm h-full">
               <div className="flex justify-between items-center mb-4 border-b border-slate-100 pb-4">
                 <h3 className="font-bold text-slate-800 text-lg">Analysis Summary</h3>
-                <button
-                  onClick={() => handleExport('docs')}
-                  disabled={exporting === 'docs'}
-                  className="text-xs font-medium text-slate-500 hover:text-indigo-600 flex items-center gap-1 border px-2 py-1 rounded hover:bg-indigo-50 transition-colors"
-                >
-                  {exporting === 'docs' ? <Loader2 className="w-3 h-3 animate-spin"/> : <FileText className="w-3 h-3" />}
-                  Export Doc
-                </button>
               </div>
               
               <div className="prose prose-sm prose-indigo max-w-none">
@@ -202,29 +194,6 @@ export default function Analytics() {
                     alt="Generated Analytics Graph" 
                     className="max-w-full h-auto object-contain hover:scale-105 transition-transform duration-500"
                   />
-                </div>
-              </div>
-            )}
-
-            {(result.csv_data || result.raw_data_1) && (
-              <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-                 <div className="flex justify-between items-center mb-4">
-                  <h3 className="font-bold text-slate-800 text-lg">Source Data Preview</h3>
-                  <button
-                    onClick={() => handleExport('sheets')}
-                    disabled={exporting === 'sheets'}
-                    className="text-xs font-medium text-slate-500 hover:text-green-600 flex items-center gap-1 border px-2 py-1 rounded hover:bg-green-50 transition-colors"
-                  >
-                    {exporting === 'sheets' ? <Loader2 className="w-3 h-3 animate-spin"/> : <Table className="w-3 h-3" />}
-                    Export CSV
-                  </button>
-                </div>
-                <div className="bg-slate-900 rounded-xl p-4 overflow-x-auto">
-                  <pre className="text-xs text-slate-300 font-mono whitespace-pre-wrap">
-                    {/* Prefer displaying raw_data_1 if available as it looks more 'source-like', or csv_data */}
-                    {(result.raw_data_1 || result.csv_data).slice(0, 500)}
-                    {(result.raw_data_1 || result.csv_data).length > 500 && "..."}
-                  </pre>
                 </div>
               </div>
             )}

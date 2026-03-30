@@ -3,9 +3,11 @@ import {
   UserPlus, Mail, Lock, User, Loader2, CheckCircle, 
   AlertCircle, Shield, Trash2, Users 
 } from "lucide-react";
+import { useAuth } from "../context/AuthContext";
 import clsx from "clsx";
 
 export default function CreateUser() {
+  const { isSuperAdmin } = useAuth();
   // --- STATE ---
   const [activeTab, setActiveTab] = useState("create"); // 'create' or 'list'
   const [users, setUsers] = useState([]);
@@ -211,7 +213,9 @@ export default function CreateUser() {
                     className="block w-full pl-10 pr-3 py-2.5 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 transition-shadow appearance-none bg-white"
                   >
                     <option value="EMPLOYEE">Employee (Standard Access)</option>
-                    <option value="ADMIN">Administrator (Full Access)</option>
+                    {isSuperAdmin && (
+                      <option value="ADMIN">Administrator (Full Access)</option>
+                    )}
                   </select>
                 </div>
               </div>

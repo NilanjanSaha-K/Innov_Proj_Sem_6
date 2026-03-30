@@ -21,6 +21,8 @@ env/
 build/
 dist/
 *.spec
+create_platform_admin.py
+oauth_test.py
 
 # --- Node.js / React (Frontend) ---
 node_modules/
@@ -51,3 +53,5 @@ Thumbs.db
 
 temp_app_graph_*.png
 .firebase/
+Assets/*Whatsapp Image
+Assets/*Whatsapp Video

@@ -12,6 +12,7 @@ export default function Login() {
   const [error, setError] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [companyUuid, setCompanyUuid] = useState("");
 
   useEffect(() => {
     initGoogleClient().catch(console.error);
@@ -27,7 +28,7 @@ export default function Login() {
     setIsLoggingIn(true);
     setError("");
     try {
-      await login(email, password);
+      await login(email, password, companyUuid);
       navigate("/"); 
     } catch (err) {
       console.error(err);
@@ -85,6 +86,16 @@ export default function Login() {
                 className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all"
                 placeholder="••••••••"
                 required
+              />
+            </div>
+            <div>
+              <label className="block text-sm font-medium text-slate-700 mb-1">Company Code (UUID)</label>
+              <input 
+                type="text" 
+                value={companyUuid}
+                onChange={(e) => setCompanyUuid(e.target.value)}
+                className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all font-mono text-sm"
+                placeholder="Required for Employees (Leave blank if Admin)"
               />
             </div>
 

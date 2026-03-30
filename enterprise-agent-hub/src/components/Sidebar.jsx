@@ -3,7 +3,7 @@ import { useAuth } from "../context/AuthContext";
 import { useChat } from "../context/ChatContext";
 import { 
   MessageSquare, BarChart3, UserPlus, LogOut, Bot, Database, 
-  Trash2, Plus, History, X, Activity
+  Trash2, Plus, History, X, Activity, Briefcase
 } from "lucide-react"; // Added 'X' icon
 import clsx from "clsx";
 import LogoImg from "../assets/Logo.png";
@@ -71,7 +71,7 @@ export default function Sidebar({ isOpen, onClose }) {
           <NavLink 
             to="/" 
             end
-            onClick={handleLinkClick} // <--- Add this to every Link
+            onClick={handleLinkClick}
             className={({ isActive }) => clsx(
               "flex items-center gap-3 px-3 py-2.5 rounded-lg border border-slate-200 mb-6 text-sm font-medium transition-all shadow-sm shrink-0",
               isActive ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 hover:bg-slate-50"
@@ -81,20 +81,26 @@ export default function Sidebar({ isOpen, onClose }) {
             New Chat
           </NavLink>
 
+          {/* ── WORKSPACE ── */}
           <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 px-3 shrink-0">
             Workspace
           </div>
-          
-          <NavLink to="/dashboard" onClick={handleLinkClick} className={navItemClass} end>
-            <Activity className="w-5 h-5" />
-            Company Dashboard
-          </NavLink>
-          
+
+          {/* Company Dashboard — ADMIN and EMPLOYEE */}
+          {(role === 'ADMIN' || role === 'EMPLOYEE') && (
+            <NavLink to="/dashboard" onClick={handleLinkClick} className={navItemClass} end>
+              <Activity className="w-5 h-5" />
+              Company Dashboard
+            </NavLink>
+          )}
+
+          {/* General Chat — all roles */}
           <NavLink to="/" onClick={handleLinkClick} className={navItemClass} end>
             <MessageSquare className="w-5 h-5" />
             General Chat
           </NavLink>
 
+          {/* Analytics Studio — EMPLOYEE and ADMIN */}
           {(role === 'EMPLOYEE' || role === 'ADMIN') && (
             <NavLink to="/analytics" onClick={handleLinkClick} className={navItemClass}>
               <BarChart3 className="w-5 h-5" />
@@ -102,12 +108,13 @@ export default function Sidebar({ isOpen, onClose }) {
             </NavLink>
           )}
 
+          {/* ── ADMIN CONTROL — ADMIN only ── */}
           {role === 'ADMIN' && (
             <>
               <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 px-3 mt-6 shrink-0">
                 Admin Control
               </div>
-              
+
               <NavLink to="/admin/create-user" onClick={handleLinkClick} className={navItemClass}>
                 <UserPlus className="w-5 h-5" />
                 Manage Users
@@ -117,9 +124,15 @@ export default function Sidebar({ isOpen, onClose }) {
                 <Database className="w-5 h-5" />
                 Knowledge Base
               </NavLink>
+
+              <NavLink to="/admin/collaborations" onClick={handleLinkClick} className={navItemClass}>
+                <Briefcase className="w-5 h-5" />
+                Brand Collaborations
+              </NavLink>
             </>
           )}
 
+          {/* ── RECENT CHATS ── */}
           <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2 px-3 mt-8 flex items-center gap-2 shrink-0">
             <History className="w-3 h-3" /> Recent Chats
           </div>
